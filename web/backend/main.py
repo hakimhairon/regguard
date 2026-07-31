@@ -457,6 +457,68 @@ def run_grading(body: RunIn):
     return {"status": "ok", "results": results}
 
 
+# ---------------------------------------------------------------------
+# Remediation Action Center — turns non-compliant findings into a work
+# queue. Status is tracked LOCALLY (gitignored), keyed by account+control.
+# ---------------------------------------------------------------------
+REMEDIATION_FILE = os.path.join(HERE, "remediation_status.json")
+
+
+def _load_rem_status():
+    if os.path.exists(REMEDIATION_FILE):
+        try:
+            return json.load(open(REMEDIATION_FILE))
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_rem_status(d):
+    json.dump(d, open(REMEDIATION_FILE, "w"))
+
+
+@app.get("/api/remediations")
+def remediations():
+    rows = query("""
+        WITH latest AS (
+          SELECT acct_id, MAX(scanned_at) mx FROM SCAN_RUNS
+          WHERE acct_id IS NOT NULL GROUP BY acct_id
+        ),
+        lr AS (
+          SELECT r.scan_id, r.acct_id, r.acct_label
+          FROM SCAN_RUNS r JOIN latest l ON r.acct_id = l.acct_id AND r.scanned_at = l.mx
+        )
+        SELECT lr.acct_id AS ACCT_ID, lr.acct_label AS ACCT_LABEL, i.control_id AS CONTROL_ID,
+               i.rmit_para AS RMIT_PARA, i.title AS TITLE, i.verdict AS VERDICT,
+               i.evidence AS EVIDENCE, i.remediation AS REMEDIATION, i.justification AS JUSTIFICATION,
+               reg.section AS SECTION, reg.page_no AS PAGE_NO, reg.para_text AS PARA_TEXT
+        FROM SCAN_ITEMS i JOIN lr ON i.scan_id = lr.scan_id
+        LEFT JOIN REGULATION reg ON reg.para_id = i.rmit_para
+        WHERE i.verdict <> 'Compliant'
+        ORDER BY lr.acct_label, i.rmit_para""")
+    status = _load_rem_status()
+    for r in rows:
+        r["STATUS"] = status.get(f"{r['ACCT_ID']}:{r['CONTROL_ID']}", "open")
+        r["PRIORITY"] = "High" if r["VERDICT"] == "Gap" else "Medium"
+    return rows
+
+
+class RemStatusIn(BaseModel):
+    acct_id: str
+    control_id: str
+    status: str
+
+
+@app.post("/api/remediations/status")
+def set_rem_status(body: RemStatusIn):
+    if body.status not in ("open", "in_progress", "resolved"):
+        raise HTTPException(status_code=400, detail="Invalid status")
+    d = _load_rem_status()
+    d[f"{body.acct_id}:{body.control_id}"] = body.status
+    _save_rem_status(d)
+    return {"status": "ok"}
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}

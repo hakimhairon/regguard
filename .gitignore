@@ -6,3 +6,4 @@ load/.env
 *.egg-info/
 .DS_Store
 web/backend/accounts.json
+web/backend/remediation_status.json

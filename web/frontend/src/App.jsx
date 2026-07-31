@@ -63,6 +63,12 @@ export default function App() {
   const [view, setView] = useState('overview'); const [editAcct, setEditAcct] = useState(null)
   const [acctResult, setAcctResult] = useState(null)
   const [byAcct, setByAcct] = useState([]); const [botOpen, setBotOpen] = useState(false)
+  const [rem, setRem] = useState([])
+  const loadRem = async () => setRem(await api('/remediations'))
+  const setRemStatus = async (it, status) => {
+    await fetch('/api/remediations/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acct_id: it.ACCT_ID, control_id: it.CONTROL_ID, status }) })
+    setRem(rs => rs.map(x => (x.ACCT_ID === it.ACCT_ID && x.CONTROL_ID === it.CONTROL_ID) ? { ...x, STATUS: status } : x))
+  }
 
   const load = async () => { setScore(await api('/score')); setGaps(await api('/gaps')); setControls(await api('/controls')); setByAcct(await api('/by-account')) }
   const loadHistory = async () => setRuns(await api('/history'))
@@ -70,6 +76,7 @@ export default function App() {
   useEffect(() => { load(); loadHistory(); loadAccounts() }, [])
   useEffect(() => { if (tab === 'history') loadHistory() }, [tab])
   useEffect(() => { try { localStorage.setItem('cortx_chat', JSON.stringify(chat)) } catch { /* ignore quota */ } }, [chat])
+  useEffect(() => { if (view === 'remediation') loadRem() }, [view])
   const regrade = async () => { setBusy(true); await api('/grade', { method: 'POST' }); await load(); await loadHistory(); setBusy(false) }
   const rerun = async (id) => {
     setScanningId(id)
@@ -131,6 +138,8 @@ export default function App() {
         <NavItem icon={LayoutDashboard} label="Overview" active={view === 'overview'} onClick={() => setView('overview')} />
         <NavItem icon={Server} label="Accounts" active={view === 'accounts'} onClick={() => setView('accounts')} />
         <NavItem icon={Gavel} label="RMiT C10 & C11" active={view === 'rmit'} onClick={() => setView('rmit')} />
+        <NavItem icon={Wrench} label="Remediation" active={view === 'remediation'} onClick={() => setView('remediation')} />
+        <NavItem icon={FileText} label="Reports" active={view === 'reports'} onClick={() => setView('reports')} />
 
         <div className="mt-auto flex items-center gap-2 text-[11px] text-slate-500 px-2">
           <Sparkles size={13} /> Powered by Snowflake Cortex
@@ -149,6 +158,8 @@ export default function App() {
             onBack={() => setView('accounts')} onScan={scanAccount} />
         )}
         {view === 'rmit' && <RmitPage />}
+        {view === 'remediation' && <RemediationPage items={rem} onStatus={setRemStatus} />}
+        {view === 'reports' && <ReportsPage score={score} controls={controls} gaps={gaps} byAcct={byAcct} />}
         {view === 'overview' && (<>
         {/* hero */}
         <div className="glass rounded-3xl p-7 mb-6 flex justify-between items-center relative overflow-hidden">
@@ -750,6 +761,172 @@ function AccountResultPage({ data, scanningId, onBack, onScan }) {
             )}
           </div>
         ))}
+      </div>
+    </div>
+  )
+}
+
+
+const REM_STATES = [['open', 'Open'], ['in_progress', 'In progress'], ['resolved', 'Resolved']]
+
+function RemediationPage({ items, onStatus }) {
+  const [filter, setFilter] = useState('all')
+  const counts = {
+    open: items.filter(i => i.STATUS === 'open').length,
+    in_progress: items.filter(i => i.STATUS === 'in_progress').length,
+    resolved: items.filter(i => i.STATUS === 'resolved').length,
+  }
+  const shown = filter === 'all' ? items : items.filter(i => i.STATUS === filter)
+  const prC = (p) => p === 'High' ? [C.rose, 'rgba(244,63,122,.14)'] : [C.amber, 'rgba(245,158,11,.14)']
+  const stC = (s) => s === 'resolved' ? C.emerald : s === 'in_progress' ? C.blue : C.muted
+
+  return (
+    <div>
+      <div className="glass rounded-3xl p-7 mb-6 relative overflow-hidden">
+        <div className="absolute -left-10 -top-16 w-64 h-64 rounded-full blur-3xl opacity-25" style={{ background: GRAD.rose }} />
+        <div className="relative">
+          <h1 className="text-3xl font-extrabold font-display text-white">Remediation</h1>
+          <p className="text-sm text-slate-400 mt-1.5">Every non-compliant finding across accounts, with the AWS fix and a status workflow.</p>
+        </div>
+      </div>
+
+      {/* summary + filter */}
+      <div className="flex gap-2 mb-4 flex-wrap">
+        {[['all', `All (${items.length})`], ['open', `Open (${counts.open})`], ['in_progress', `In progress (${counts.in_progress})`], ['resolved', `Resolved (${counts.resolved})`]].map(([k, l]) => (
+          <button key={k} onClick={() => setFilter(k)}
+            className={`px-4 py-2 text-sm font-semibold rounded-xl transition ${filter === k ? 'text-white glass-hi' : 'text-slate-400 hover:text-slate-200'}`}>{l}</button>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {shown.length === 0 && <div className="glass rounded-2xl p-10 text-slate-500 text-sm text-center">Nothing here. {items.length === 0 ? 'Run a scan to surface findings.' : 'No items in this status.'}</div>}
+        {shown.map((it, i) => {
+          const [pc, pbg] = prC(it.PRIORITY)
+          return (
+            <div key={i} className="glass rounded-2xl p-5">
+              <div className="flex items-center gap-3 mb-2 flex-wrap">
+                <span style={{ color: pc, background: pbg }} className="text-[11px] font-bold px-2.5 py-1 rounded-full">{it.PRIORITY.toUpperCase()}</span>
+                <span className="font-bold font-mono text-white">{it.RMIT_PARA}</span>
+                <span className="text-slate-500 text-sm">· {it.TITLE}</span>
+                {it.ACCT_LABEL && <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/8 text-slate-300">{it.ACCT_LABEL}</span>}
+                <Badge v={it.VERDICT} />
+                <div className="ml-auto flex items-center gap-1">
+                  {REM_STATES.map(([k, l]) => (
+                    <button key={k} onClick={() => onStatus(it, k)}
+                      className="text-[11px] font-bold px-2.5 py-1 rounded-lg transition"
+                      style={it.STATUS === k ? { color: '#fff', background: stC(k) } : { color: C.muted, background: 'rgba(255,255,255,.06)' }}>{l}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="text-sm flex gap-2 mb-1.5 text-slate-300"><FileText size={16} className="text-slate-500 mt-0.5 shrink-0" /><span><b className="text-white">Evidence</b> — {it.EVIDENCE}</span></div>
+              {it.REMEDIATION && <div className="text-sm flex gap-2 text-slate-200 bg-white/5 rounded-xl p-3"><Wrench size={16} className="text-emerald-400 mt-0.5 shrink-0" /><span><b className="text-white">Fix</b> — {it.REMEDIATION}</span></div>}
+              {it.PARA_TEXT && (
+                <details className="text-sm mt-2">
+                  <summary className="cursor-pointer font-medium" style={{ color: C.blueL }}>Citation — RMiT {it.RMIT_PARA} (p.{it.PAGE_NO})</summary>
+                  <p className="mt-2 text-slate-400 bg-white/5 rounded-xl p-3 leading-relaxed">{it.PARA_TEXT}</p>
+                </details>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function ReportsPage({ score, controls, gaps, byAcct }) {
+  const [scope, setScope] = useState('all')
+  const labels = [...new Set(controls.map(c => c.ACCT_LABEL).filter(Boolean))]
+  const fControls = scope === 'all' ? controls : controls.filter(c => c.ACCT_LABEL === scope)
+  const fGaps = scope === 'all' ? gaps : gaps.filter(g => g.ACCT_LABEL === scope)
+  const now = new Date().toLocaleString()
+
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const csv = () => {
+    const head = ['Account', 'Clause', 'Control', 'Verdict', 'Evidence']
+    const rows = fControls.map(c => [c.ACCT_LABEL || '', c.RMIT_PARA, c.TITLE, c.VERDICT, c.EVIDENCE]
+      .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+    const blob = new Blob([[head.join(','), ...rows].join('\n')], { type: 'text/csv' })
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob)
+    a.download = `cortx_rmit_report_${scope === 'all' ? 'all-accounts' : scope}.csv`; a.click(); URL.revokeObjectURL(a.href)
+  }
+  const printReport = () => {
+    const gapRows = fGaps.map(g => `<tr><td>${esc(g.ACCT_LABEL)}</td><td class="mono">${esc(g.RMIT_PARA)}</td><td><span class="b ${g.VERDICT === 'Gap' ? 'r' : 'a'}">${esc(g.VERDICT)}</span></td><td>${esc(g.JUSTIFICATION)}</td><td>${esc(g.REMEDIATION)}</td><td class="cite">${esc(g.SECTION)} (p.${esc(g.PAGE_NO)})</td></tr>`).join('')
+    const ctlRows = fControls.map(c => `<tr><td>${esc(c.ACCT_LABEL)}</td><td class="mono">${esc(c.RMIT_PARA)}</td><td>${esc(c.TITLE)}</td><td><span class="b ${c.VERDICT === 'Compliant' ? 'g' : c.VERDICT === 'Gap' ? 'r' : 'a'}">${esc(c.VERDICT)}</span></td><td>${esc(c.EVIDENCE)}</td></tr>`).join('')
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Cortx RMiT Compliance Report</title>
+      <style>
+        body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1a2332;margin:40px;font-size:12px}
+        h1{font-size:22px;margin:0} h2{font-size:15px;margin:24px 0 8px;border-bottom:2px solid #eee;padding-bottom:4px}
+        .sub{color:#667;margin-top:4px} .kpi{display:flex;gap:24px;margin:16px 0}
+        .kpi div{background:#f4f6fa;border-radius:10px;padding:12px 18px} .kpi .n{font-size:24px;font-weight:800}
+        table{width:100%;border-collapse:collapse;margin-top:6px} th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top}
+        th{background:#f4f6fa;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#667}
+        .mono{font-family:ui-monospace,Menlo,monospace} .cite{color:#667}
+        .b{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px} .g{background:#e6f6ee;color:#12a150} .r{background:#fdeaea;color:#e5484d} .a{background:#fef3e0;color:#b7791f}
+        .foot{margin-top:32px;color:#889;font-size:10px}
+      </style></head><body>
+      <h1>🛡️ Cortx — RMiT C10 &amp; C11 Compliance Report</h1>
+      <div class="sub">Bank Negara Malaysia · Risk Management in Technology · Scope: <b>${scope === 'all' ? 'All accounts' : esc(scope)}</b> · Generated ${esc(now)}</div>
+      <div class="kpi">
+        <div><div class="n">${score?.PCT ?? 0}%</div>compliance</div>
+        <div><div class="n">${score?.COMPLIANT ?? 0}</div>compliant</div>
+        <div><div class="n">${score?.GAPS ?? 0}</div>gaps</div>
+        <div><div class="n">${score?.REVIEW ?? 0}</div>needs review</div>
+      </div>
+      <h2>Gaps &amp; needs-review (with citations)</h2>
+      <table><thead><tr><th>Account</th><th>Clause</th><th>Verdict</th><th>Assessment</th><th>Remediation</th><th>Citation</th></tr></thead><tbody>${gapRows || '<tr><td colspan=6>No gaps.</td></tr>'}</tbody></table>
+      <h2>All controls</h2>
+      <table><thead><tr><th>Account</th><th>Clause</th><th>Control</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>${ctlRows || '<tr><td colspan=5>No controls scanned.</td></tr>'}</tbody></table>
+      <div class="foot">Generated by Cortx · graded with Snowflake Cortex · evidence cited from BNM RMiT.</div>
+      <script>window.onload=()=>window.print()</script></body></html>`
+    const w = window.open('', '_blank'); if (w) { w.document.write(html); w.document.close() }
+  }
+
+  return (
+    <div>
+      <div className="glass rounded-3xl p-7 mb-6 flex justify-between items-center relative overflow-hidden">
+        <div className="absolute -left-10 -top-16 w-64 h-64 rounded-full blur-3xl opacity-25" style={{ background: GRAD.blue }} />
+        <div className="relative">
+          <h1 className="text-3xl font-extrabold font-display text-white">Reports</h1>
+          <p className="text-sm text-slate-400 mt-1.5">Auditor-ready RMiT compliance report with clause citations. Print to PDF or export CSV.</p>
+        </div>
+        <div className="relative flex items-center gap-2">
+          <select value={scope} onChange={e => setScope(e.target.value)} className="glass rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <option value="all" className="bg-slate-900">All accounts</option>
+            {labels.map(l => <option key={l} value={l} className="bg-slate-900">{l}</option>)}
+          </select>
+          <button onClick={csv} className="glass-hi hover:bg-white/10 text-white px-4 py-2.5 rounded-xl text-sm font-semibold">Export CSV</button>
+          <button onClick={printReport} className="text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:opacity-90" style={{ background: GRAD.blue }}>
+            <FileText size={16} /> Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      {/* preview */}
+      <div className="grid grid-cols-4 gap-5 mb-6">
+        <Stat icon={FileText} label="Compliance" value={`${score?.PCT ?? 0}%`} sub={scope === 'all' ? 'all accounts' : scope} grad={GRAD.orange} glow={C.orange} />
+        <Stat icon={CheckCircle2} label="Compliant" value={score?.COMPLIANT ?? 0} sub="meeting RMiT" grad={GRAD.emerald} glow={C.emerald} />
+        <Stat icon={AlertTriangle} label="Gaps" value={score?.GAPS ?? 0} sub="need remediation" grad={GRAD.rose} glow={C.rose} />
+        <Stat icon={HelpCircle} label="Needs review" value={score?.REVIEW ?? 0} sub="manual attestation" grad={GRAD.violet} glow={C.violet} />
+      </div>
+      <div className="glass rounded-2xl overflow-hidden">
+        <table className="w-full text-sm">
+          <thead className="text-slate-400 text-left bg-white/5">
+            <tr>{['Account', 'Clause', 'Control', 'Verdict', 'Evidence'].map(h => <th key={h} className="px-5 py-3.5 font-semibold">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {fControls.length === 0 && <tr><td colSpan={5} className="px-5 py-8 text-slate-500 text-center">No controls scanned yet.</td></tr>}
+            {fControls.map((c, i) => (
+              <tr key={i} className="border-t border-white/5">
+                <td className="px-5 py-3.5 text-slate-300">{c.ACCT_LABEL || '—'}</td>
+                <td className="px-5 py-3.5 font-mono text-white whitespace-nowrap">{c.RMIT_PARA}</td>
+                <td className="px-5 py-3.5 text-slate-200">{c.TITLE}</td>
+                <td className="px-5 py-3.5"><Badge v={c.VERDICT} /></td>
+                <td className="px-5 py-3.5 text-slate-400">{c.EVIDENCE}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   )
