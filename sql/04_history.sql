@@ -1,5 +1,5 @@
 -- =====================================================================
--- RegGuard — scan history
+-- Cortx — scan history
 -- Every scan/grade is snapshotted here so past runs can be reviewed.
 -- Run once: python load/run_sql.py sql/04_history.sql
 -- =====================================================================

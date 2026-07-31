@@ -1,5 +1,5 @@
 -- =====================================================================
--- RegGuard — Snowflake setup
+-- Cortx — Snowflake setup
 -- RMiT C10 (Technology Operations Mgmt) & C11 (Cybersecurity Mgmt)
 -- AWS compliance copilot: Cortex Search + Cortex LLM + Streamlit
 -- Run top to bottom with a role that can create DB/WH/Cortex Search

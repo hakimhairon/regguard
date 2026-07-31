@@ -1,6 +1,6 @@
-# 🛡️ RegGuard — RMiT C10/C11 AWS Compliance Copilot on Snowflake
+# 🛡️ Cortx — RMiT C10/C11 AWS Compliance Copilot on Snowflake
 
-RegGuard is an AI-native compliance copilot for Malaysian financial institutions.
+Cortx is an AI-native compliance copilot for Malaysian financial institutions.
 It reads an AWS account's configuration, checks it against **Bank Negara Malaysia's
 Risk Management in Technology (RMiT)** policy — clauses **10 (Technology Operations
 Management)** and **11 (Cybersecurity Management)** — tells you where you're
@@ -132,7 +132,7 @@ database `REGGUARD`, schema `APP` → paste `app/streamlit_app.py` → Run.
 ## Demo script (~3 min)
 1. Open the app → **Compliance ~18%**, 4 gaps, 5 needs-review.
 2. **Gaps tab** → expand `S 10.53` (IAM & Access Control) → shows MFA/least-privilege/log-retention gaps + the quoted clause.
-3. **Ask RegGuard** → *"Which clause 11 controls are we failing?"* → grounded answer with citations.
+3. **Ask Cortx** → *"Which clause 11 controls are we failing?"* → grounded answer with citations.
 4. Expand a gap's **Remediation** → concrete AWS fix (the agentic step).
 5. **All controls tab** → **Export compliance report**.
 

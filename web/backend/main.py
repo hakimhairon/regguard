@@ -1,5 +1,5 @@
 """
-RegGuard API — FastAPI backend for the React dashboard.
+Cortx API — FastAPI backend for the React dashboard.
 
 Serves compliance data from Snowflake and runs Cortex grading / chat / live AWS
 scan. Credentials come from ../../load/.env (same file the loader uses).
@@ -30,7 +30,7 @@ import snowflake.connector  # noqa: E402
 
 MODEL = "mistral-large2"
 
-app = FastAPI(title="RegGuard API")
+app = FastAPI(title="Cortx API")
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
 )
@@ -204,7 +204,7 @@ def chat(body: ChatIn):
             SELECT lr.acct_label, i.rmit_para, i.title, i.verdict, i.evidence
             FROM SCAN_ITEMS i JOIN lr ON i.scan_id = lr.scan_id""")
         findings = "\n".join(f"[{lbl}] {a} {b}: {v} — {e}" for lbl, a, b, v, e in cur.fetchall())
-        prompt = ("You are RegGuard, an RMiT compliance copilot. Answer using ONLY the "
+        prompt = ("You are Cortx, an RMiT compliance copilot. Answer using ONLY the "
                   "regulation excerpts and scan findings below. Cite paragraph numbers "
                   "(e.g. S 10.55). Be concise.\n\n"
                   f"--- REGULATION EXCERPTS ---\n{context}\n\n"

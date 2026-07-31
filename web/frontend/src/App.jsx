@@ -56,7 +56,7 @@ export default function App() {
   const [tab, setTab] = useState('gaps')
   const [busy, setBusy] = useState(false)
   const [scanOpen, setScanOpen] = useState(false)
-  const [chat, setChat] = useState(() => { try { return JSON.parse(localStorage.getItem('mycortex_chat') || '[]') } catch { return [] } }); const [qv, setQv] = useState(''); const [chatting, setChatting] = useState(false)
+  const [chat, setChat] = useState(() => { try { return JSON.parse(localStorage.getItem('cortx_chat') || '[]') } catch { return [] } }); const [qv, setQv] = useState(''); const [chatting, setChatting] = useState(false)
   const [runs, setRuns] = useState([]); const [detail, setDetail] = useState(null)
   const [accounts, setAccounts] = useState([]); const [addOpen, setAddOpen] = useState(false); const [scanningId, setScanningId] = useState(null)
   const [runOpen, setRunOpen] = useState(false)
@@ -69,7 +69,7 @@ export default function App() {
   const loadAccounts = async () => setAccounts(await api('/accounts'))
   useEffect(() => { load(); loadHistory(); loadAccounts() }, [])
   useEffect(() => { if (tab === 'history') loadHistory() }, [tab])
-  useEffect(() => { try { localStorage.setItem('mycortex_chat', JSON.stringify(chat)) } catch { /* ignore quota */ } }, [chat])
+  useEffect(() => { try { localStorage.setItem('cortx_chat', JSON.stringify(chat)) } catch { /* ignore quota */ } }, [chat])
   const regrade = async () => { setBusy(true); await api('/grade', { method: 'POST' }); await load(); await loadHistory(); setBusy(false) }
   const rerun = async (id) => {
     setScanningId(id)
@@ -124,7 +124,7 @@ export default function App() {
             <Shield size={20} className="text-white" />
           </div>
           <div>
-            <div className="font-extrabold font-display text-white text-lg leading-none">RegGuard</div>
+            <div className="font-extrabold font-display text-white text-lg leading-none">Cortx</div>
             <div className="text-[11px] text-slate-500">RMiT Compliance</div>
           </div>
         </div>
@@ -255,7 +255,7 @@ export default function App() {
         onSaved={async () => { setEditAcct(null); await loadAccounts(); await load() }} />}
       {detail && <RunDetail data={detail} onClose={() => setDetail(null)} />}
 
-      {/* MyCortex — floating data chatbot */}
+      {/* Cortx Copilot — floating data chatbot */}
       <div className="fixed bottom-6 right-6 z-50">
         {botOpen ? (
           <div className="glass-hi rounded-3xl w-[380px] h-[520px] flex flex-col shadow-2xl overflow-hidden" style={{ background: 'rgba(15,20,36,.96)' }}>
@@ -263,7 +263,7 @@ export default function App() {
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: GRAD.violet }}><Sparkles size={17} className="text-white" /></div>
                 <div>
-                  <div className="font-bold font-display text-white leading-none">MyCortex</div>
+                  <div className="font-bold font-display text-white leading-none">Cortx Copilot</div>
                   <div className="text-[10px] text-slate-400 mt-1">Ask about your compliance data</div>
                 </div>
               </div>
@@ -275,7 +275,7 @@ export default function App() {
             <div className="flex-1 overflow-y-auto flex flex-col gap-3 p-4">
               {chat.length === 0 && (
                 <div className="text-slate-400 text-sm leading-relaxed">
-                  Hi, I’m <b className="text-white">MyCortex</b> 👋<br />
+                  Hi, I’m <b className="text-white">Cortx</b> 👋<br />
                   Ask me things like <span className="text-slate-300">“Which accounts have the most gaps?”</span> or <span className="text-slate-300">“Which clause 11 controls are we failing?”</span> — grounded in RMiT and your latest scan data.
                 </div>
               )}
@@ -287,13 +287,13 @@ export default function App() {
             </div>
             <div className="flex gap-2 p-3 border-t border-white/10">
               <input value={qv} onChange={e => setQv(e.target.value)} onKeyDown={e => e.key === 'Enter' && ask()}
-                placeholder="Ask MyCortex…"
+                placeholder="Ask Cortx…"
                 className="flex-1 glass rounded-xl px-4 py-2.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-white/25" />
               <button onClick={ask} disabled={chatting} className="text-white px-4 rounded-xl disabled:opacity-50" style={{ background: GRAD.violet }}><Send size={16} /></button>
             </div>
           </div>
         ) : (
-          <button onClick={() => setBotOpen(true)} title="Ask MyCortex"
+          <button onClick={() => setBotOpen(true)} title="Ask Cortx"
             className="w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:opacity-90 transition" style={{ background: GRAD.violet }}>
             <Sparkles size={22} className="text-white" />
           </button>
@@ -602,7 +602,7 @@ function RmitPage() {
         <div className="absolute -left-10 -top-16 w-64 h-64 rounded-full blur-3xl opacity-25" style={{ background: GRAD.violet }} />
         <div className="relative">
           <h1 className="text-3xl font-extrabold font-display text-white">RMiT C10 &amp; C11</h1>
-          <p className="text-sm text-slate-400 mt-1.5">Bank Negara Malaysia · Risk Management in Technology — the {RMIT_GROUPS.length} control groups RegGuard assesses, mapped to AWS evidence.</p>
+          <p className="text-sm text-slate-400 mt-1.5">Bank Negara Malaysia · Risk Management in Technology — the {RMIT_GROUPS.length} control groups Cortx assesses, mapped to AWS evidence.</p>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-4">

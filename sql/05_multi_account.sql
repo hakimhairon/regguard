@@ -1,5 +1,5 @@
 -- =====================================================================
--- RegGuard — multi-account tagging
+-- Cortx — multi-account tagging
 -- Adds registry account id/label to history so the Overview can aggregate
 -- the latest run per account.
 -- Run once: python load/run_sql.py sql/05_multi_account.sql

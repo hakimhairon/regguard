@@ -1,5 +1,5 @@
 -- =====================================================================
--- RegGuard — enable LIVE AWS scanning from Streamlit in Snowflake
+-- Cortx — enable LIVE AWS scanning from Streamlit in Snowflake
 -- Creates a network rule (AWS API endpoints) + external access integration
 -- so the app's boto3 calls can reach AWS. Run as ACCOUNTADMIN.
 -- Endpoints below cover ap-southeast-1 + global (IAM/STS/S3). Add more

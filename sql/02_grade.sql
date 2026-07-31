@@ -1,5 +1,5 @@
 -- =====================================================================
--- RegGuard — Grading & remediation with Snowflake Cortex
+-- Cortx — Grading & remediation with Snowflake Cortex
 -- Run AFTER load_to_snowflake.py has populated REGULATION + CONTROLS.
 -- Produces the RESULTS table: verdict + justification + remediation,
 -- grounded in the actual RMiT paragraph text.

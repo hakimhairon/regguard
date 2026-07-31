@@ -29,7 +29,7 @@ SENSITIVE_PORTS = {22, 3389, 3306, 5432, 6379, 27017}
 
 
 # --- Control-group checks -------------------------------------------------
-# Each maps a RMiT clause RANGE to the AWS evidence RegGuard can collect
+# Each maps a RMiT clause RANGE to the AWS evidence Cortx can collect
 # read-only. Returns (status, evidence); status in {"PASS","FAIL","REVIEW"}.
 # rmit_para anchors to the FIRST clause of the range (a real REGULATION
 # para_id) so downstream Cortex grading + citation joins still resolve.

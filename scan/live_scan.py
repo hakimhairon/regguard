@@ -122,7 +122,7 @@ def build_snapshot_from_keys(access_key, secret_key, session_token, region):
 
 def run_control_checks(s):
     # --- Control-group checks (RMiT C10/C11) --------------------------------
-    # Each maps a clause RANGE to the AWS evidence RegGuard can collect read-only.
+    # Each maps a clause RANGE to the AWS evidence Cortx can collect read-only.
     # rmit_para anchors to the FIRST clause of the range (a real REGULATION
     # para_id) so Cortex grading + citation joins still resolve; the full range
     # is shown in the title.

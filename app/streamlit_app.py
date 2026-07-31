@@ -1,5 +1,5 @@
 """
-RegGuard — RMiT C10/C11 AWS Compliance Copilot (Streamlit in Snowflake)
+Cortx — RMiT C10/C11 AWS Compliance Copilot (Streamlit in Snowflake)
 
 Modern analytics dashboard: donut gauge + verdict bar chart + KPI cards.
 Backend: REGULATION + CONTROLS tables, Cortex Search (REG_SEARCH), Cortex LLM.
@@ -23,7 +23,7 @@ AMBER = "#f5a524"
 INK = "#5b6b7b"
 BG = "#f4f6fa"
 
-st.set_page_config(page_title="RegGuard", page_icon=":material/verified_user:", layout="wide")
+st.set_page_config(page_title="Cortx", page_icon=":material/verified_user:", layout="wide")
 
 st.markdown(f"""
 <style>
@@ -105,7 +105,7 @@ with st.sidebar:
         "<svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#4c9aff' "
         "stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>"
         "<path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/><path d='M9 12l2 2 4-4'/></svg>"
-        "<div><div class='t'>RegGuard</div><div class='s'>RMiT Compliance</div></div></div>",
+        "<div><div class='t'>Cortx</div><div class='s'>RMiT Compliance</div></div></div>",
         unsafe_allow_html=True)
     st.markdown(":material/dashboard: **Overview**")
     st.markdown(":material/gavel: **RMiT C10 & C11**")
@@ -182,7 +182,7 @@ with right:
     st.plotly_chart(bar, use_container_width=True, config={"displayModeBar": False})
 
 st.write("")
-tab_gaps, tab_all, tab_chat = st.tabs(["Gaps", "All controls", "Ask RegGuard"])
+tab_gaps, tab_all, tab_chat = st.tabs(["Gaps", "All controls", "Ask Cortx"])
 
 with tab_gaps:
     gaps = q("""SELECT res.rmit_para, res.verdict, res.justification, res.remediation,
@@ -225,7 +225,7 @@ with tab_chat:
                         FROM CONTROLS c JOIN RESULTS r ON r.control_id=c.control_id""")
         finding_txt = "\n".join(f"{r['RMIT_PARA']} {r['TITLE']}: {r['VERDICT']} — {r['EVIDENCE']}"
                                 for _, r in findings.iterrows())
-        prompt = ("You are RegGuard, an RMiT compliance copilot. Answer using ONLY the "
+        prompt = ("You are Cortx, an RMiT compliance copilot. Answer using ONLY the "
                   "regulation excerpts and scan findings below. Cite paragraph numbers "
                   "(e.g. S 10.55). Be concise.\n\n"
                   f"--- REGULATION EXCERPTS ---\n{context}\n\n"

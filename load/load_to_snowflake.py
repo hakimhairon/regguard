@@ -91,7 +91,7 @@ def refresh_search_service(cur):
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    ap = argparse.ArgumentParser(description="Load RegGuard data into Snowflake.")
+    ap = argparse.ArgumentParser(description="Load Cortx data into Snowflake.")
     ap.add_argument("--regulation", default=os.path.join(here, "..", "ingest", "regulation.json"))
     ap.add_argument("--controls", default=os.path.join(here, "..", "scan", "controls.json"))
     args = ap.parse_args()

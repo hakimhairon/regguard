@@ -1,5 +1,5 @@
 """
-local_scanner.py — RegGuard Live AWS Scanner (runs on YOUR machine).
+local_scanner.py — Cortx Live AWS Scanner (runs on YOUR machine).
 
 Enter AWS credentials, scan the real account, push results into Snowflake,
 and trigger Cortex grading. View graded results in the Snowflake dashboard.
@@ -28,7 +28,7 @@ DASHBOARD_URL = "https://app.snowflake.com/RZLSKWP/KG88327/#/streamlit-apps/REGG
 NAVY, BLUE, GREEN, RED, AMBER, INK, BG = ("#0b1f33", "#1a73e8", "#12a150",
                                           "#e5484d", "#f5a524", "#5b6b7b", "#f4f6fa")
 
-st.set_page_config(page_title="RegGuard Live Scanner", page_icon=":material/radar:", layout="wide")
+st.set_page_config(page_title="Cortx Live Scanner", page_icon=":material/radar:", layout="wide")
 
 st.markdown(f"""
 <style>
