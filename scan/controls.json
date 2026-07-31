@@ -1,0 +1,90 @@
+[
+  {
+    "control_id": "ENV_SEGREGATION",
+    "rmit_para": "S 10.7",
+    "title": "Environment Segregation (\u00a710.7)",
+    "status_raw": "REVIEW",
+    "evidence": "Verify workloads run in the correct AWS account/VPC with subnet segregation, Security Group/IAM isolation and production/non-production separation. Observed 2 security group(s); account/VPC topology not enumerated in this scan.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "PATCH_EOL",
+    "rmit_para": "S 10.17",
+    "title": "Patch & End-of-Life (\u00a710.17\u201310.19)",
+    "status_raw": "REVIEW",
+    "evidence": "Requires Amazon Inspector findings and Systems Manager Inventory / Patch Manager data (AMI currency, OS & package versions, unsupported software) \u2014 not collected in this scan.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "CRYPTOGRAPHY",
+    "rmit_para": "S 10.20",
+    "title": "Cryptography (\u00a710.20\u201310.23)",
+    "status_raw": "PASS",
+    "evidence": "4 customer-managed KMS key(s) available for EBS/RDS/S3/EFS encryption; verify SSE, ACM/TLS and Secrets Manager/Parameter Store encryption use them.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "RESILIENCE_AVAILABILITY",
+    "rmit_para": "S 10.24",
+    "title": "Infrastructure Resilience & Availability (\u00a710.24\u201310.35)",
+    "status_raw": "REVIEW",
+    "evidence": "Requires EC2 Auto Scaling, Multi-AZ (incl. RDS Multi-AZ), ALB/NLB, ECS/EKS HA, Route 53 health-check and DR configuration data \u2014 not collected in this scan.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "NETWORK_SECURITY",
+    "rmit_para": "S 10.36",
+    "title": "Network Security & Resilience (\u00a710.36\u201310.43)",
+    "status_raw": "FAIL",
+    "evidence": "Perimeter exposure: sg-bastion exposes port 22 to 0.0.0.0/0; S3 bucket 'acme-public-assets' is public. Also verify NACLs, VPC Flow Logs and NAT/PrivateLink design.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "BACKUP_RECOVERY",
+    "rmit_para": "S 10.44",
+    "title": "Backup & Recovery (\u00a710.44\u201310.45)",
+    "status_raw": "REVIEW",
+    "evidence": "Requires AWS Backup jobs/vaults, RDS/EBS snapshot inventory, retention settings and restore-test evidence \u2014 not collected in this scan.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "CLOUD_SERVICES_SECURITY",
+    "rmit_para": "S 10.50",
+    "title": "Cloud Services Security (\u00a710.50\u201310.52)",
+    "status_raw": "FAIL",
+    "evidence": "Cloud-service security baseline incomplete: AWS Config not enabled \u2014 resource configuration not tracked against AWS best practices.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "IAM_ACCESS_CONTROL",
+    "rmit_para": "S 10.53",
+    "title": "IAM & Access Control (\u00a710.53\u201310.57)",
+    "status_raw": "FAIL",
+    "evidence": "Access-control gaps: 3 of 5 IAM users lack MFA (svc-deploy, svc-batch, contractor1); wildcard '*:*' policy: BreakGlassAdmin; activity-log retention 90 days (< 3 years). Also verify IAM Access Analyzer, instance profiles/roles and root-account restrictions.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "CYBER_RISK_MGMT",
+    "rmit_para": "S 11.1",
+    "title": "Cyber Risk Management (\u00a711.1\u201311.3)",
+    "status_raw": "FAIL",
+    "evidence": "Cyber risk visibility gaps: AWS Config not enabled \u2014 resource inventory / compliance dashboards incomplete.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "CYBER_OPERATIONS",
+    "rmit_para": "S 11.8",
+    "title": "Cyber Operations (\u00a711.8\u201311.11)",
+    "status_raw": "PASS",
+    "evidence": "Detective controls active (GuardDuty, Security Hub, CloudTrail); verify Amazon Inspector findings and EventBridge security automation.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  },
+  {
+    "control_id": "INCIDENT_RESPONSE",
+    "rmit_para": "S 11.12",
+    "title": "Incident Response & Recovery (\u00a711.12\u201311.17)",
+    "status_raw": "REVIEW",
+    "evidence": "No Cyber Incident Response Plan document has been attested in this account. Also verify recovery via AWS Backup restore, Systems Manager Automation and CloudTrail/CloudWatch/EventBridge incident integrations.",
+    "scanned_at": "2026-07-30T20:13:13.604833+00:00"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "account_id": "123456789012",
+  "account_alias": "acme-bank-prod",
+  "region": "ap-southeast-1",
+  "captured_at": "2026-07-30T00:00:00Z",
+  "iam_users": [
+    { "name": "alice.admin", "mfa_enabled": true },
+    { "name": "bob.ops",     "mfa_enabled": true },
+    { "name": "svc-deploy",  "mfa_enabled": false },
+    { "name": "svc-batch",   "mfa_enabled": false },
+    { "name": "contractor1", "mfa_enabled": false }
+  ],
+  "iam_policies": [
+    {
+      "name": "PowerUserBoundary",
+      "statements": [{ "effect": "Allow", "action": "ec2:*", "resource": "*" }]
+    },
+    {
+      "name": "BreakGlassAdmin",
+      "statements": [{ "effect": "Allow", "action": "*", "resource": "*" }]
+    }
+  ],
+  "cloudtrail": {
+    "enabled": true,
+    "multi_region": true,
+    "log_retention_days": 90
+  },
+  "guardduty":   { "enabled": true },
+  "securityhub": { "enabled": true },
+  "inspector":   { "enabled": true },
+  "aws_config":  { "enabled": false },
+  "kms": {
+    "customer_managed_keys": 4,
+    "aws_managed_only": false
+  },
+  "s3_buckets": [
+    { "name": "acme-reports",       "public": false, "default_encryption": true },
+    { "name": "acme-public-assets", "public": true,  "default_encryption": true },
+    { "name": "acme-backups",       "public": false, "default_encryption": true }
+  ],
+  "security_groups": [
+    { "id": "sg-app",  "ingress": [{ "cidr": "10.0.0.0/16", "port": 443 }] },
+    { "id": "sg-bastion", "ingress": [{ "cidr": "0.0.0.0/0", "port": 22 }] }
+  ],
+  "environments": {
+    "prod_separate_account": true,
+    "dev_test_separate_account": true
+  },
+  "incident_response": {
+    "cirp_documented": false,
+    "attestation_note": "No Cyber Incident Response Plan document has been attested in this account."
+  }
+}

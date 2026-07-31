@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+load/.env
+*.egg-info/
+.DS_Store
+web/backend/accounts.json

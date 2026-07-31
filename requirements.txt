@@ -1,0 +1,9 @@
+# RegGuard — RMiT §10/§11 AWS Compliance Copilot on Snowflake
+# Local tooling (PDF parsing, AWS scan, Snowflake load). The Streamlit app
+# itself runs inside Snowflake and does not need these.
+
+pdfplumber==0.11.4          # RMiT PDF paragraph extraction
+boto3==1.35.49              # AWS control scan (optional live mode)
+snowflake-connector-python==3.12.3   # load data into Snowflake
+snowflake-snowpark-python==1.24.0    # optional: programmatic loads / Cortex
+python-dotenv==1.0.1        # local credentials for the loader

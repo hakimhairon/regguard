@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RegGuardReadOnlyScan",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "iam:ListUsers",
+        "iam:ListMFADevices",
+        "iam:ListPolicies",
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "cloudtrail:DescribeTrails",
+        "guardduty:ListDetectors",
+        "securityhub:DescribeHub",
+        "config:DescribeConfigurationRecorders",
+        "kms:ListKeys",
+        "kms:DescribeKey",
+        "s3:ListAllMyBuckets",
+        "s3:GetBucketPublicAccessBlock",
+        "ec2:DescribeSecurityGroups"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
