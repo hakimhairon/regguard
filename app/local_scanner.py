@@ -57,7 +57,7 @@ st.markdown(
     "stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>"
     "<circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='5'/><path d='M12 12l7-4'/></svg>"
     "<div><h1>Live AWS Scanner</h1>"
-    "<p>Scan a real AWS account and grade it against RMiT §10/§11 with Snowflake Cortex</p></div></div>",
+    "<p>Scan a real AWS account and grade it against RMiT C10/C11 with Snowflake Cortex</p></div></div>",
     unsafe_allow_html=True)
 
 

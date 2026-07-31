@@ -1,4 +1,4 @@
-# RegGuard — RMiT §10/§11 AWS Compliance Copilot on Snowflake
+# RegGuard — RMiT C10/C11 AWS Compliance Copilot on Snowflake
 # Local tooling (PDF parsing, AWS scan, Snowflake load). The Streamlit app
 # itself runs inside Snowflake and does not need these.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-aws_control_scan.py — Evaluate ~10 RMiT §10/§11 controls against an AWS account.
+aws_control_scan.py — Evaluate ~10 RMiT C10/C11 controls against an AWS account.
 
 Two modes:
   --snapshot FILE   read a JSON snapshot (safe, reproducible — recommended for demo)
@@ -177,17 +177,17 @@ def chk_incident_response(s):
 
 
 CONTROLS = [
-    ("ENV_SEGREGATION",         "S 10.7",  "Environment Segregation (§10.7)",                          chk_env_segregation),
-    ("PATCH_EOL",               "S 10.17", "Patch & End-of-Life (§10.17–10.19)",                       chk_patch_eol),
-    ("CRYPTOGRAPHY",            "S 10.20", "Cryptography (§10.20–10.23)",                              chk_cryptography),
-    ("RESILIENCE_AVAILABILITY", "S 10.24", "Infrastructure Resilience & Availability (§10.24–10.35)",  chk_resilience),
-    ("NETWORK_SECURITY",        "S 10.36", "Network Security & Resilience (§10.36–10.43)",             chk_network_security),
-    ("BACKUP_RECOVERY",         "S 10.44", "Backup & Recovery (§10.44–10.45)",                         chk_backup_recovery),
-    ("CLOUD_SERVICES_SECURITY", "S 10.50", "Cloud Services Security (§10.50–10.52)",                   chk_cloud_services_security),
-    ("IAM_ACCESS_CONTROL",      "S 10.53", "IAM & Access Control (§10.53–10.57)",                      chk_iam_access_control),
-    ("CYBER_RISK_MGMT",         "S 11.1",  "Cyber Risk Management (§11.1–11.3)",                       chk_cyber_risk_mgmt),
-    ("CYBER_OPERATIONS",        "S 11.8",  "Cyber Operations (§11.8–11.11)",                           chk_cyber_operations),
-    ("INCIDENT_RESPONSE",       "S 11.12", "Incident Response & Recovery (§11.12–11.17)",              chk_incident_response),
+    ("ENV_SEGREGATION",         "S 10.7",  "Environment Segregation (C10.7)",                          chk_env_segregation),
+    ("PATCH_EOL",               "S 10.17", "Patch & End-of-Life (C10.17–10.19)",                       chk_patch_eol),
+    ("CRYPTOGRAPHY",            "S 10.20", "Cryptography (C10.20–10.23)",                              chk_cryptography),
+    ("RESILIENCE_AVAILABILITY", "S 10.24", "Infrastructure Resilience & Availability (C10.24–10.35)",  chk_resilience),
+    ("NETWORK_SECURITY",        "S 10.36", "Network Security & Resilience (C10.36–10.43)",             chk_network_security),
+    ("BACKUP_RECOVERY",         "S 10.44", "Backup & Recovery (C10.44–10.45)",                         chk_backup_recovery),
+    ("CLOUD_SERVICES_SECURITY", "S 10.50", "Cloud Services Security (C10.50–10.52)",                   chk_cloud_services_security),
+    ("IAM_ACCESS_CONTROL",      "S 10.53", "IAM & Access Control (C10.53–10.57)",                      chk_iam_access_control),
+    ("CYBER_RISK_MGMT",         "S 11.1",  "Cyber Risk Management (C11.1–11.3)",                       chk_cyber_risk_mgmt),
+    ("CYBER_OPERATIONS",        "S 11.8",  "Cyber Operations (C11.8–11.11)",                           chk_cyber_operations),
+    ("INCIDENT_RESPONSE",       "S 11.12", "Incident Response & Recovery (C11.12–11.17)",              chk_incident_response),
 ]
 
 
@@ -269,7 +269,7 @@ def build_live_snapshot(profile=None, region="ap-southeast-1"):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Scan AWS controls against RMiT §10/§11.")
+    ap = argparse.ArgumentParser(description="Scan AWS controls against RMiT C10/C11.")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--snapshot", help="Path to a JSON account snapshot")
     src.add_argument("--live", action="store_true", help="Build snapshot from a live AWS account (read-only)")

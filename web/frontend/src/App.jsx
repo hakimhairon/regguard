@@ -130,7 +130,7 @@ export default function App() {
         </div>
         <NavItem icon={LayoutDashboard} label="Overview" active={view === 'overview'} onClick={() => setView('overview')} />
         <NavItem icon={Server} label="Accounts" active={view === 'accounts'} onClick={() => setView('accounts')} />
-        <NavItem icon={Gavel} label="RMiT §10 & §11" active={view === 'rmit'} onClick={() => setView('rmit')} />
+        <NavItem icon={Gavel} label="RMiT C10 & C11" active={view === 'rmit'} onClick={() => setView('rmit')} />
 
         <div className="mt-auto flex items-center gap-2 text-[11px] text-slate-500 px-2">
           <Sparkles size={13} /> Powered by Snowflake Cortex
@@ -156,7 +156,7 @@ export default function App() {
           <div className="absolute right-10 -bottom-20 w-64 h-64 rounded-full blur-3xl opacity-20" style={{ background: GRAD.violet }} />
           <div className="relative">
             <h1 className="text-3xl font-extrabold font-display text-white">Compliance Overview</h1>
-            <p className="text-sm text-slate-400 mt-1.5">Bank Negara Malaysia · RMiT §10 &amp; §11 · AWS control assurance, graded by Snowflake Cortex</p>
+            <p className="text-sm text-slate-400 mt-1.5">Bank Negara Malaysia · RMiT C10 &amp; C11 · AWS control assurance, graded by Snowflake Cortex</p>
           </div>
           <button onClick={() => setRunOpen(true)}
             className="relative glass-hi hover:bg-white/10 text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
@@ -601,7 +601,7 @@ function RmitPage() {
       <div className="glass rounded-3xl p-7 mb-6 relative overflow-hidden">
         <div className="absolute -left-10 -top-16 w-64 h-64 rounded-full blur-3xl opacity-25" style={{ background: GRAD.violet }} />
         <div className="relative">
-          <h1 className="text-3xl font-extrabold font-display text-white">RMiT §10 &amp; §11</h1>
+          <h1 className="text-3xl font-extrabold font-display text-white">RMiT C10 &amp; C11</h1>
           <p className="text-sm text-slate-400 mt-1.5">Bank Negara Malaysia · Risk Management in Technology — the {RMIT_GROUPS.length} control groups RegGuard assesses, mapped to AWS evidence.</p>
         </div>
       </div>
@@ -609,7 +609,7 @@ function RmitPage() {
         {RMIT_GROUPS.map((g, i) => (
           <div key={i} className="glass rounded-2xl p-5 flex flex-col">
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full font-mono text-white" style={{ background: GRAD.violet }}>§{g.range}</span>
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full font-mono text-white" style={{ background: GRAD.violet }}>C{g.range}</span>
               <span className="font-bold font-display text-white">{g.title}</span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">{g.desc}</p>

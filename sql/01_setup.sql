@@ -1,6 +1,6 @@
 -- =====================================================================
 -- RegGuard — Snowflake setup
--- RMiT §10 (Technology Operations Mgmt) & §11 (Cybersecurity Mgmt)
+-- RMiT C10 (Technology Operations Mgmt) & C11 (Cybersecurity Mgmt)
 -- AWS compliance copilot: Cortex Search + Cortex LLM + Streamlit
 -- Run top to bottom with a role that can create DB/WH/Cortex Search
 -- (ACCOUNTADMIN, or a role with the needed CREATE privileges).
@@ -53,7 +53,7 @@ CREATE STAGE IF NOT EXISTS REG_DOCS
   ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
 
 -- ---------------------------------------------------------------------
--- 5. REGULATION — one row per RMiT paragraph (§10 / §11)
+-- 5. REGULATION — one row per RMiT paragraph (C10 / C11)
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS REGULATION (
   para_id    STRING,   -- 'S 10.55', 'S 11.9'

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 live_scan.py — Build an AWS snapshot from explicit credentials and evaluate
-the 10 RMiT §10/§11 controls. Read-only AWS calls only.
+the 10 RMiT C10/C11 controls. Read-only AWS calls only.
 
 Used by app/local_scanner.py (local Streamlit with a credential form). Kept
 separate from aws_control_scan.py so both the CLI and the local UI can share it.
@@ -121,7 +121,7 @@ def build_snapshot_from_keys(access_key, secret_key, session_token, region):
 
 
 def run_control_checks(s):
-    # --- Control-group checks (RMiT §10/§11) --------------------------------
+    # --- Control-group checks (RMiT C10/C11) --------------------------------
     # Each maps a clause RANGE to the AWS evidence RegGuard can collect read-only.
     # rmit_para anchors to the FIRST clause of the range (a real REGULATION
     # para_id) so Cortex grading + citation joins still resolve; the full range
@@ -270,17 +270,17 @@ def run_control_checks(s):
                 "Automation and CloudTrail/CloudWatch/EventBridge incident integrations.")
 
     catalog = [
-        ("ENV_SEGREGATION",         "S 10.7",  "Environment Segregation (§10.7)",                       env_segregation),
-        ("PATCH_EOL",               "S 10.17", "Patch & End-of-Life (§10.17–10.19)",                    patch_eol),
-        ("CRYPTOGRAPHY",            "S 10.20", "Cryptography (§10.20–10.23)",                           cryptography),
-        ("RESILIENCE_AVAILABILITY", "S 10.24", "Infrastructure Resilience & Availability (§10.24–10.35)", resilience),
-        ("NETWORK_SECURITY",        "S 10.36", "Network Security & Resilience (§10.36–10.43)",          network_security),
-        ("BACKUP_RECOVERY",         "S 10.44", "Backup & Recovery (§10.44–10.45)",                      backup_recovery),
-        ("CLOUD_SERVICES_SECURITY", "S 10.50", "Cloud Services Security (§10.50–10.52)",                cloud_services_security),
-        ("IAM_ACCESS_CONTROL",      "S 10.53", "IAM & Access Control (§10.53–10.57)",                   iam_access_control),
-        ("CYBER_RISK_MGMT",         "S 11.1",  "Cyber Risk Management (§11.1–11.3)",                    cyber_risk_mgmt),
-        ("CYBER_OPERATIONS",        "S 11.8",  "Cyber Operations (§11.8–11.11)",                        cyber_operations),
-        ("INCIDENT_RESPONSE",       "S 11.12", "Incident Response & Recovery (§11.12–11.17)",           incident_response),
+        ("ENV_SEGREGATION",         "S 10.7",  "Environment Segregation (C10.7)",                       env_segregation),
+        ("PATCH_EOL",               "S 10.17", "Patch & End-of-Life (C10.17–10.19)",                    patch_eol),
+        ("CRYPTOGRAPHY",            "S 10.20", "Cryptography (C10.20–10.23)",                           cryptography),
+        ("RESILIENCE_AVAILABILITY", "S 10.24", "Infrastructure Resilience & Availability (C10.24–10.35)", resilience),
+        ("NETWORK_SECURITY",        "S 10.36", "Network Security & Resilience (C10.36–10.43)",          network_security),
+        ("BACKUP_RECOVERY",         "S 10.44", "Backup & Recovery (C10.44–10.45)",                      backup_recovery),
+        ("CLOUD_SERVICES_SECURITY", "S 10.50", "Cloud Services Security (C10.50–10.52)",                cloud_services_security),
+        ("IAM_ACCESS_CONTROL",      "S 10.53", "IAM & Access Control (C10.53–10.57)",                   iam_access_control),
+        ("CYBER_RISK_MGMT",         "S 11.1",  "Cyber Risk Management (C11.1–11.3)",                    cyber_risk_mgmt),
+        ("CYBER_OPERATIONS",        "S 11.8",  "Cyber Operations (C11.8–11.11)",                        cyber_operations),
+        ("INCIDENT_RESPONSE",       "S 11.12", "Incident Response & Recovery (C11.12–11.17)",           incident_response),
     ]
     now = dt.datetime.utcnow().isoformat()
     return [(cid, para, title, *fn(), now) for cid, para, title, fn in catalog]

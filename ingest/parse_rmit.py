@@ -143,14 +143,14 @@ def parse(pdf_path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Parse RMiT §10/§11 into structured rows.")
+    ap = argparse.ArgumentParser(description="Parse RMiT C10/C11 into structured rows.")
     ap.add_argument("--pdf", required=True, help="Path to the RMiT PDF")
     ap.add_argument("--out", default="regulation.json", help="Output JSON path")
     args = ap.parse_args()
 
     records = parse(args.pdf)
     if not records:
-        sys.exit("No §10/§11 paragraphs found — check the PDF path/layout.")
+        sys.exit("No C10/C11 paragraphs found — check the PDF path/layout.")
 
     with open(args.out, "w") as f:
         json.dump(records, f, indent=2, ensure_ascii=False)

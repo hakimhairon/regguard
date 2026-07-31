@@ -1,5 +1,5 @@
 """
-RegGuard — RMiT §10/§11 AWS Compliance Copilot (Streamlit in Snowflake)
+RegGuard — RMiT C10/C11 AWS Compliance Copilot (Streamlit in Snowflake)
 
 Modern analytics dashboard: donut gauge + verdict bar chart + KPI cards.
 Backend: REGULATION + CONTROLS tables, Cortex Search (REG_SEARCH), Cortex LLM.
@@ -108,7 +108,7 @@ with st.sidebar:
         "<div><div class='t'>RegGuard</div><div class='s'>RMiT Compliance</div></div></div>",
         unsafe_allow_html=True)
     st.markdown(":material/dashboard: **Overview**")
-    st.markdown(":material/gavel: **RMiT §10 & §11**")
+    st.markdown(":material/gavel: **RMiT C10 & C11**")
     st.markdown(":material/cloud: **AWS controls**")
     st.divider()
     if st.button("Run / refresh grading", type="primary", use_container_width=True,
@@ -130,7 +130,7 @@ except Exception:
 
 st.markdown(
     "<div class='hero'><h1>Compliance Overview</h1>"
-    "<p>Bank Negara Malaysia · Risk Management in Technology §10 &amp; §11 · AWS control assurance, "
+    "<p>Bank Negara Malaysia · Risk Management in Technology C10 &amp; C11 · AWS control assurance, "
     "graded by Snowflake Cortex</p></div>", unsafe_allow_html=True)
 
 if not has:
@@ -212,7 +212,7 @@ with tab_all:
                        icon=":material/download:")
 
 with tab_chat:
-    st.caption("Answers grounded in RMiT §10/§11 and your scan results.")
+    st.caption("Answers grounded in RMiT C10/C11 and your scan results.")
     question = st.text_input("Ask about your compliance posture",
                              placeholder="e.g. Which clause 11 controls are we failing?")
     if question:

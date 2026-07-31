@@ -1,4 +1,4 @@
-# 🛡️ RegGuard — RMiT §10/§11 AWS Compliance Copilot on Snowflake
+# 🛡️ RegGuard — RMiT C10/C11 AWS Compliance Copilot on Snowflake
 
 RegGuard is an AI-native compliance copilot for Malaysian financial institutions.
 It reads an AWS account's configuration, checks it against **Bank Negara Malaysia's
@@ -15,7 +15,7 @@ Uses **Cortex Search** (semantic retrieval over the regulation), **Cortex LLM**
 ## Architecture
 
 ```
-RMiT PDF (§10 & §11) ──parse──► REGULATION table ──► Cortex Search (semantic index)
+RMiT PDF (C10 & C11) ──parse──► REGULATION table ──► Cortex Search (semantic index)
                                                              │
 AWS account snapshot ──scan──►  CONTROLS table               │ retrieve clause
                                         │                    ▼
@@ -30,7 +30,7 @@ The winning loop: **AWS config → match RMiT clause → detect gap → draft re
 
 ---
 
-## What each control checks (§10 / §11 → AWS evidence)
+## What each control checks (C10 / C11 → AWS evidence)
 
 Controls are grouped by RMiT clause range. Each row anchors to the first clause
 of its range (a real `REGULATION.para_id`) so Cortex grading and citations
@@ -38,17 +38,17 @@ resolve; the full range is shown in the control title.
 
 | Control group | RMiT | AWS evidence |
 |---|---|---|
-| Environment Segregation | §10.7 | correct AWS account/VPC, Security Groups, IAM isolation, subnet segregation, prod/non-prod separation |
-| Patch & End-of-Life | §10.17–10.19 | Amazon Inspector, Systems Manager Inventory, Patch Manager, AMI currency, OS/package versions, unsupported software |
-| Cryptography | §10.20–10.23 | EBS/RDS/S3/EFS encryption, KMS CMKs, ACM certs, TLS, Secrets Manager/Parameter Store encryption |
-| Infrastructure Resilience & Availability | §10.24–10.35 | EC2 Auto Scaling, Multi-AZ, ALB/NLB, RDS Multi-AZ, ECS/EKS HA, Route 53 health checks, CloudWatch, DR |
-| Network Security & Resilience | §10.36–10.43 | VPC, Security Groups, NACLs, route tables, NAT/Internet GW, PrivateLink, VPC endpoints, Network Firewall, VPC Flow Logs |
-| Backup & Recovery | §10.44–10.45 | AWS Backup jobs/vaults, RDS/EBS snapshots, retention, restore-test evidence |
-| Cloud Services Security | §10.50–10.52 | resource config vs AWS best practices, AWS Config, Security Hub, AWS Artifact (shared responsibility) |
-| IAM & Access Control | §10.53–10.57 | instance profiles, IAM roles, least privilege, Access Analyzer, Secrets Manager, temp credentials, MFA, activity-log retention, root restrictions |
-| Cyber Risk Management | §11.1–11.3 | AWS Config, Security Hub, SSM Inventory, Inspector, GuardDuty, resource inventory, compliance dashboards |
-| Cyber Operations | §11.8–11.11 | Amazon Inspector, GuardDuty, Security Hub, CloudTrail, CloudWatch, AWS Config, EventBridge, vulnerability findings |
-| Incident Response & Recovery | §11.12–11.17 | CloudTrail, CloudWatch Logs, EventBridge, AWS Backup restore, SSM Automation, recovery procedures (customer evidence) |
+| Environment Segregation | C10.7 | correct AWS account/VPC, Security Groups, IAM isolation, subnet segregation, prod/non-prod separation |
+| Patch & End-of-Life | C10.17–10.19 | Amazon Inspector, Systems Manager Inventory, Patch Manager, AMI currency, OS/package versions, unsupported software |
+| Cryptography | C10.20–10.23 | EBS/RDS/S3/EFS encryption, KMS CMKs, ACM certs, TLS, Secrets Manager/Parameter Store encryption |
+| Infrastructure Resilience & Availability | C10.24–10.35 | EC2 Auto Scaling, Multi-AZ, ALB/NLB, RDS Multi-AZ, ECS/EKS HA, Route 53 health checks, CloudWatch, DR |
+| Network Security & Resilience | C10.36–10.43 | VPC, Security Groups, NACLs, route tables, NAT/Internet GW, PrivateLink, VPC endpoints, Network Firewall, VPC Flow Logs |
+| Backup & Recovery | C10.44–10.45 | AWS Backup jobs/vaults, RDS/EBS snapshots, retention, restore-test evidence |
+| Cloud Services Security | C10.50–10.52 | resource config vs AWS best practices, AWS Config, Security Hub, AWS Artifact (shared responsibility) |
+| IAM & Access Control | C10.53–10.57 | instance profiles, IAM roles, least privilege, Access Analyzer, Secrets Manager, temp credentials, MFA, activity-log retention, root restrictions |
+| Cyber Risk Management | C11.1–11.3 | AWS Config, Security Hub, SSM Inventory, Inspector, GuardDuty, resource inventory, compliance dashboards |
+| Cyber Operations | C11.8–11.11 | Amazon Inspector, GuardDuty, Security Hub, CloudTrail, CloudWatch, AWS Config, EventBridge, vulnerability findings |
+| Incident Response & Recovery | C11.12–11.17 | CloudTrail, CloudWatch Logs, EventBridge, AWS Backup restore, SSM Automation, recovery procedures (customer evidence) |
 
 > Groups whose evidence the read-only scan does not yet collect (patch,
 > resilience, backup, environment segregation, incident response) return
@@ -65,7 +65,7 @@ regguard/
 │   ├── 01_setup.sql          # warehouse, DB, tables, Cortex Search, role, credit cap
 │   └── 02_grade.sql          # Cortex grading + score + gap list + search check
 ├── ingest/
-│   ├── parse_rmit.py         # RMiT PDF → regulation.json (§10/§11 paragraphs)
+│   ├── parse_rmit.py         # RMiT PDF → regulation.json (C10/C11 paragraphs)
 │   └── regulation.json       # generated
 ├── scan/
 │   ├── aws_control_scan.py   # 10 control checks (--snapshot | --live)
@@ -100,7 +100,7 @@ pip install -r requirements.txt
 ### 2. Parse the regulation
 ```bash
 python ingest/parse_rmit.py --pdf ~/Downloads/rmit.pdf --out ingest/regulation.json
-# -> 77 paragraphs (57 §10, 20 §11)
+# -> 77 paragraphs (57 C10, 20 C11)
 ```
 
 ### 3. Scan AWS controls (safe demo mode)
